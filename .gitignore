@@ -1,0 +1,11 @@
+# Konfigurasi & berkas lokal sensitif
+config.local.php
+.env
+.env.*
+
+# Arsip & folder sementara
+*.rar
+*.zip
+.vercel
+Thumbs.db
+.DS_Store

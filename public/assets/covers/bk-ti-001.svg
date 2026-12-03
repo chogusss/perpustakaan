@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.34)"/>
+      <stop offset="55%" stop-color="rgba(255,255,255,0.14)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="380" rx="16" fill="url(#bg)"/>
+  <rect width="22" height="380" rx="6" fill="url(#spine)"/>
+  <circle cx="236" cy="48" r="58" fill="#D4AF37" fill-opacity="0.14"/>
+  <rect x="34" y="28" width="214" height="26" rx="13" fill="rgba(255,255,255,0.14)"/>
+  <text x="48" y="45" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#D4AF37">TEKNIK INFORMATIKA</text>
+  <text x="34" y="88" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Algoritma &amp;</text>
+  <text x="34" y="114" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Struktur Data</text>
+  <text x="34" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#DCFCE7">Modern</text>
+  <g><circle cx="150" cy="182" r="14" fill="#D4AF37"/><circle cx="96" cy="232" r="11" fill="#DCFCE7"/><circle cx="204" cy="232" r="11" fill="#DCFCE7"/><circle cx="70" cy="276" r="9" fill="#86EFAC"/><circle cx="122" cy="276" r="9" fill="#86EFAC"/><circle cx="178" cy="276" r="9" fill="#86EFAC"/><circle cx="230" cy="276" r="9" fill="#86EFAC"/><path d="M150 182 L96 232 M150 182 L204 232 M96 232 L70 276 M96 232 L122 276 M204 232 L178 276 M204 232 L230 276" stroke="rgba(255,255,255,0.65)" stroke-width="3"/></g>
+  <line x1="34" y1="308" x2="246" y2="308" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+  <text x="34" y="330" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Dr. Dewi Lestari, M.Kom.</text>
+  <text x="34" y="350" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.5" font-weight="500" fill="rgba(255,255,255,0.78)">UNPAM Press · 2025</text>
+</svg>

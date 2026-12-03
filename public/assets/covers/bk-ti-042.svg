@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.34)"/>
+      <stop offset="55%" stop-color="rgba(255,255,255,0.14)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="380" rx="16" fill="url(#bg)"/>
+  <rect width="22" height="380" rx="6" fill="url(#spine)"/>
+  <circle cx="236" cy="48" r="58" fill="#D4AF37" fill-opacity="0.14"/>
+  <rect x="34" y="28" width="214" height="26" rx="13" fill="rgba(255,255,255,0.14)"/>
+  <text x="48" y="45" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#D4AF37">PEMROGRAMAN WEB</text>
+  <text x="34" y="88" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Arsitektur</text>
+  <text x="34" y="114" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Pemrograman Web</text>
+  <text x="34" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#DCFCE7">PHP &amp; MySQL</text>
+  <g><rect x="76" y="176" width="148" height="106" rx="14" fill="rgba(15,23,42,0.42)" stroke="#86EFAC" stroke-width="2"/><text x="150" y="236" text-anchor="middle" font-family="monospace" font-size="30" font-weight="800" fill="#D4AF37">&lt;/&gt;</text><rect x="94" y="252" width="112" height="6" rx="3" fill="rgba(255,255,255,0.45)"/></g>
+  <line x1="34" y1="308" x2="246" y2="308" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+  <text x="34" y="330" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Rizki Pratama, M.Kom.</text>
+  <text x="34" y="350" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.5" font-weight="500" fill="rgba(255,255,255,0.78)">UNPAM Press · 2026</text>
+</svg>

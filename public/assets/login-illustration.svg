@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" fill="none">
+  <defs>
+    <!-- Ambient & 3D Gradients -->
+    <radialGradient id="glowGold" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DCFCE7" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#DCFCE7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6C9A6"/>
+      <stop offset="100%" stop-color="#DF9E74"/>
+    </linearGradient>
+    <linearGradient id="skin2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9D2B4"/>
+      <stop offset="100%" stop-color="#E3A57D"/>
+    </linearGradient>
+    <linearGradient id="vestGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="blazerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#B48314"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="bookGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+    <linearGradient id="bookGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#B59024"/>
+    </linearGradient>
+    <linearGradient id="laptopShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#052E16" flood-opacity="0.35"/>
+    </filter>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#052E16" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Backdrop Glows -->
+  <circle cx="280" cy="190" r="180" fill="url(#glowMint)"/>
+  <circle cx="430" cy="110" r="110" fill="url(#glowGold)"/>
+
+  <!-- Subtle Library Bookshelf Silhouette Backdrop -->
+  <g opacity="0.22">
+    <rect x="48" y="64" width="128" height="190" rx="14" fill="#052E16"/>
+    <rect x="64" y="88" width="96" height="5" rx="2.5" fill="#DCFCE7"/>
+    <rect x="66" y="102" width="14" height="38" rx="3" fill="#D4AF37"/>
+    <rect x="83" y="108" width="12" height="32" rx="3" fill="#DCFCE7"/>
+    <rect x="98" y="99" width="16" height="41" rx="3" fill="#86EFAC"/>
+    <rect x="117" y="106" width="13" height="34" rx="3" fill="#FFFFFF"/>
+    <rect x="134" y="103" width="14" height="37" rx="3" fill="#D4AF37" transform="rotate(-7 134 103)"/>
+    <rect x="64" y="142" width="96" height="5" rx="2.5" fill="#DCFCE7"/>
+    <rect x="66" y="156" width="18" height="34" rx="3" fill="#86EFAC"/>
+    <rect x="88" y="152" width="14" height="38" rx="3" fill="#FFFFFF"/>
+    <rect x="106" y="159" width="16" height="31" rx="3" fill="#D4AF37"/>
+    <rect x="126" y="155" width="14" height="35" rx="3" fill="#DCFCE7"/>
+    <rect x="64" y="192" width="96" height="5" rx="2.5" fill="#DCFCE7"/>
+
+    <rect x="384" y="76" width="128" height="180" rx="14" fill="#052E16"/>
+    <rect x="400" y="100" width="96" height="5" rx="2.5" fill="#DCFCE7"/>
+    <rect x="404" y="114" width="15" height="36" rx="3" fill="#86EFAC"/>
+    <rect x="423" y="110" width="13" height="40" rx="3" fill="#D4AF37"/>
+    <rect x="440" y="118" width="16" height="32" rx="3" fill="#FFFFFF"/>
+    <rect x="460" y="113" width="14" height="37" rx="3" fill="#DCFCE7"/>
+    <rect x="400" y="152" width="96" height="5" rx="2.5" fill="#DCFCE7"/>
+  </g>
+
+  <!-- Curved Gold & Light Green Decorative Arc -->
+  <path d="M40 316 C 145 256, 395 258, 520 318" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2.2" stroke-dasharray="6 6"/>
+  <circle cx="96" cy="58" r="6" fill="#D4AF37" fill-opacity="0.7"/>
+  <circle cx="478" cy="64" r="8" stroke="#DCFCE7" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- STUDENT 1 (LEFT — Male Student with Glasses, Sweater Vest & Stacked Books) -->
+  <g filter="url(#softShadow)">
+    <!-- Torso / Shirt Sleeves -->
+    <path d="M108 390 L122 258 C126 232 148 218 176 218 L210 218 C238 218 258 234 263 262 L274 390 Z" fill="url(#shirtGrad)"/>
+    <!-- Knit Vest -->
+    <path d="M138 225 C154 218 228 218 244 225 L252 390 L132 390 Z" fill="url(#vestGrad)"/>
+    <!-- Collar & Tie/V-Neck -->
+    <path d="M170 218 L193 255 L216 218 Z" fill="#FFFFFF"/>
+    <path d="M170 218 L193 255 L216 218" stroke="#CBD5E1" stroke-width="2" fill="none"/>
+    <path d="M189 234 L197 234 L200 264 L193 272 L186 264 Z" fill="#14532D"/>
+    <!-- Neck -->
+    <rect x="180" y="186" width="26" height="36" rx="12" fill="url(#skin1)"/>
+    <!-- Ears -->
+    <circle cx="155" cy="158" r="8" fill="#DF9E74"/>
+    <circle cx="231" cy="158" r="8" fill="#DF9E74"/>
+    <!-- Head -->
+    <rect x="157" y="110" width="72" height="86" rx="34" fill="url(#skin1)"/>
+    <!-- Hair -->
+    <path d="M155 148 C154 108 174 96 196 96 C220 96 234 112 232 146 C226 128 212 122 193 122 C175 122 162 128 155 148 Z" fill="#1E293B"/>
+    <!-- Eyebrows & Eyes -->
+    <path d="M171 142 Q178 138 184 142" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M202 142 Q209 138 216 142" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="178" cy="153" r="3.4" fill="#1E293B"/>
+    <circle cx="209" cy="153" r="3.4" fill="#1E293B"/>
+    <!-- Glasses -->
+    <rect x="165" y="145" width="24" height="17" rx="6" stroke="#0F172A" stroke-width="2.2" fill="rgba(255,255,255,0.14)"/>
+    <rect x="197" y="145" width="24" height="17" rx="6" stroke="#0F172A" stroke-width="2.2" fill="rgba(255,255,255,0.14)"/>
+    <line x1="189" y1="152" x2="197" y2="152" stroke="#0F172A" stroke-width="2.2"/>
+    <!-- Warm Smile -->
+    <path d="M183 172 Q193 180 204 172" stroke="#9A5B3C" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Stacked Hardcover Books Held by Left Student -->
+    <g transform="translate(106, 282) rotate(-6)">
+      <rect x="0" y="28" width="112" height="24" rx="5" fill="url(#bookGreen)"/>
+      <rect x="6" y="33" width="96" height="4" rx="2" fill="#DCFCE7" opacity="0.55"/>
+      <rect x="4" y="4" width="104" height="24" rx="5" fill="url(#bookGold)"/>
+      <rect x="10" y="9" width="88" height="4" rx="2" fill="#FFFFFF" opacity="0.5"/>
+      <!-- Hands -->
+      <ellipse cx="24" cy="40" rx="14" ry="10" fill="url(#skin1)"/>
+      <ellipse cx="92" cy="36" rx="14" ry="10" fill="url(#skin1)"/>
+    </g>
+  </g>
+
+  <!-- STUDENT 2 (RIGHT — Female Student with Modern Gold-Olive Blazer & Sleek Laptop) -->
+  <g filter="url(#softShadow)">
+    <!-- Hair Back -->
+    <path d="M326 144 C324 102 346 88 374 88 C402 88 424 104 422 146 L427 196 C427 204 416 208 408 205 L338 205 C330 208 320 203 321 195 Z" fill="#1E293B"/>
+    <!-- Torso / Blazer -->
+    <path d="M294 390 L306 260 C311 232 333 218 360 218 L392 218 C420 218 440 234 445 262 L456 390 Z" fill="url(#blazerGrad)"/>
+    <!-- Inner White Blouse -->
+    <path d="M352 218 L398 218 L389 338 L361 338 Z" fill="#FFFFFF"/>
+    <!-- Neck -->
+    <rect x="362" y="186" width="24" height="36" rx="11" fill="url(#skin2)"/>
+    <!-- Head -->
+    <rect x="339" y="110" width="70" height="85" rx="34" fill="url(#skin2)"/>
+    <!-- Sleek Hair Bangs -->
+    <path d="M337 146 C339 108 358 96 376 96 C398 96 411 112 411 144 C402 124 388 120 374 126 C358 120 344 128 337 146 Z" fill="#1E293B"/>
+    <!-- Eyes & Glasses -->
+    <circle cx="359" cy="153" r="3.2" fill="#1E293B"/>
+    <circle cx="389" cy="153" r="3.2" fill="#1E293B"/>
+    <rect x="347" y="145" width="23" height="16" rx="6" stroke="#1E293B" stroke-width="2" fill="rgba(255,255,255,0.15)"/>
+    <rect x="378" y="145" width="23" height="16" rx="6" stroke="#1E293B" stroke-width="2" fill="rgba(255,255,255,0.15)"/>
+    <line x1="370" y1="152" x2="378" y2="152" stroke="#1E293B" stroke-width="2"/>
+    <path d="M364 172 Q374 179 385 172" stroke="#A06244" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Sleek Silver Laptop -->
+    <g transform="translate(314, 274)">
+      <rect x="0" y="0" width="124" height="78" rx="10" fill="url(#laptopShell)" stroke="#FFFFFF" stroke-width="1.5"/>
+      <circle cx="62" cy="39" r="9" fill="#14532D" opacity="0.22"/>
+      <path d="M58 35 L62 37 L66 35 L66 43 L62 45 L58 43 Z" fill="#14532D" opacity="0.55"/>
+      <ellipse cx="14" cy="46" rx="12" ry="9" fill="url(#skin2)"/>
+      <ellipse cx="110" cy="46" rx="12" ry="9" fill="url(#skin2)"/>
+    </g>
+  </g>
+
+  <!-- Floating Glassmorphism Educational Badges -->
+  <g filter="url(#cardShadow)" transform="translate(26, 206)">
+    <rect x="0" y="0" width="138" height="52" rx="14" fill="url(#glassCard)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+    <rect x="10" y="10" width="32" height="32" rx="9" fill="#D4AF37"/>
+    <path d="M19 20 C22 20 25 21 26 23 C27 21 30 20 33 20 V31 C30 31 27 32 26 33 C25 32 22 31 19 31 Z" stroke="#14532D" stroke-width="1.8" fill="none"/>
+    <text x="50" y="24" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">18.420+</text>
+    <text x="50" y="39" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.5" font-weight="500" fill="#DCFCE7">Koleksi Digital</text>
+  </g>
+
+  <g filter="url(#cardShadow)" transform="translate(396, 198)">
+    <rect x="0" y="0" width="136" height="52" rx="14" fill="url(#glassCard)" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+    <rect x="10" y="10" width="32" height="32" rx="9" fill="#DCFCE7"/>
+    <path d="M21 26 L25 30 L32 22" stroke="#14532D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="50" y="24" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">Terintegrasi</text>
+    <text x="50" y="39" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.5" font-weight="500" fill="#DCFCE7">Sirkulasi 24/7</text>
+  </g>
+</svg>

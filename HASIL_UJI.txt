@@ -1,0 +1,25 @@
+HASIL UJI TAHAP 2 DENGAN TIGA TABEL
+Lingkungan: PHP 8.4, MySQL 8.4.13, Chromium. Data uji fiktif.
+
+Pada versi awal, pengisian data demo menghasilkan: There is already an active transaction.
+Pada revisi, saveMember() melakukan satu INSERT atau UPDATE ke anggota.
+Uji ulang: pemasangan berhasil dua kali dan tidak menggandakan data demo.
+
+PASS U01: Instalasi ulang, sesi tiga peran, otorisasi dan CSRF
+PASS U02: CREATE, READ, UPDATE, DELETE buku dan konfirmasi
+PASS U03: CREATE, READ, UPDATE, DELETE anggota, kontak dan deteksi duplikasi
+PASS U04: Pinjam, stok habis, konflik stok serentak, replay dan privasi riwayat
+PASS U05: UPDATE transaksi, tanggal tidak valid, stok stabil dan FK master
+PASS U06: Pengembalian serentak dan hapus transaksi selesai; stok tetap satu
+PASS U07: Hapus transaksi aktif; stok kembali satu
+PASS U08: Pengembalian melalui edit dan larangan buka ulang transaksi
+PASS U09: Kueri diagnostik MySQL; 0 baris selisih stok.
+PASS U10: Chromium buka CRUD, termasuk layar 360 px
+PASS U11: Skema lama ditolak dan data sebelumnya tetap terbaca
+PASS U12: Baris staf terlindung dari CRUD anggota dan peminjaman
+
+Contoh keluaran database/diagnostik.sql
+[{"versi_server":"8.4.13","basis_data":"perpustakaan"}]
+[{"tabel":"anggota"},{"tabel":"buku"},{"tabel":"transaksi"}]
+[{"id_transaksi":3,"judul":"Buku Bukti Pengembalian","nama":"Rani Pratama","tanggal_pinjam":"2026-12-02","tanggal_kembali":"2026-12-02","status":"KEMBALI"}]
+Kueri pemeriksaan stok: 0 baris selisih.

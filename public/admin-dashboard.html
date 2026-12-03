@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Sistem Informasi Perpustakaan Universitas Pamulang (UNPAM)</title>
+  <link rel="icon" type="image/png" href="assets/logo-unpam.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body>
+  <!-- ===================================================================
+       HALAMAN LOGIN SPLIT-SCREEN (Referensi SaaS Auth + Identitas UNPAM)
+       =================================================================== -->
+  <section id="loginView" class="login-screen" hidden aria-label="Halaman Masuk Perpustakaan UNPAM">
+    <div class="login-card">
+      <!-- LEFT SECTION (50% WIDTH) -->
+      <div class="login-brand-panel">
+        <div class="login-brand-copy">
+          <h1>Your Digital Library,<br>Smarter Learning Experience.</h1>
+          <svg class="login-heading-arc" viewBox="0 0 260 16" fill="none" aria-hidden="true">
+            <path d="M2 12 C 74 2, 186 2, 258 11" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 14 C 90 7, 178 7, 240 13" stroke="#DCFCE7" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <p>Explore knowledge, discover books, and manage your library activities with the digital library system of Universitas Pamulang.</p>
+        </div>
+
+        <div class="login-illustration-wrap">
+          <img src="assets/login-illustration.svg" alt="Ilustrasi Mahasiswa dan Perpustakaan Digital Universitas Pamulang">
+        </div>
+      </div>
+
+      <!-- RIGHT SECTION (50% WIDTH) -->
+      <div class="login-form-panel">
+        <div class="login-form-inner">
+          <div class="login-app-brand">
+            <div class="brand-emblem" style="width:48px;height:48px;">
+              <img src="assets/logo-unpam.png" alt="Logo Universitas Pamulang">
+            </div>
+            <div>
+              <div class="login-app-title">PERPUSTAKAAN UNPAM</div>
+              <div class="login-app-subtitle">Library Management System</div>
+            </div>
+          </div>
+
+          <div class="login-form-head">
+            <h2>Selamat Datang Kembali!</h2>
+            <p>Silakan masuk ke akun Anda untuk mengakses sistem perpustakaan.</p>
+          </div>
+
+          <div id="loginNotice" class="login-notice" hidden role="status"></div>
+
+          <form id="loginForm" class="fields-stack" novalidate>
+            <div class="form-field">
+              <div class="login-input-wrap">
+                <span class="login-input-icon icon-slot" data-icon="mail"></span>
+                <input id="loginEmail" type="text" value="admin.perpus@unpam.ac.id" placeholder="Masukkan email atau username" autocomplete="username" required>
+              </div>
+              <span class="form-error">Masukkan email atau username yang valid.</span>
+            </div>
+
+            <div class="form-field">
+              <div class="login-input-wrap">
+                <span class="login-input-icon icon-slot" data-icon="lock"></span>
+                <input id="loginPassword" type="password" value="UnpamPerpus!2026" placeholder="Masukkan password" autocomplete="current-password" required>
+                <button id="togglePasswordBtn" class="password-toggle-btn" type="button" aria-label="Tampilkan atau sembunyikan password">
+                  <span class="icon-slot" data-icon="eye"></span>
+                </button>
+              </div>
+              <span class="form-error">Password minimal 4 karakter.</span>
+            </div>
+
+            <div class="login-options-row">
+              <label class="checkbox-label">
+                <input id="loginRemember" type="checkbox" checked>
+                <span>Ingat saya</span>
+              </label>
+              <button id="forgotPasswordBtn" class="login-text-link" type="button">Lupa password?</button>
+            </div>
+
+            <button id="loginSubmitBtn" class="btn-login-submit" type="submit">
+              <span>Masuk ke Dashboard</span>
+              <span class="icon-slot" data-icon="arrow-right"></span>
+            </button>
+          </form>
+
+          <div class="login-divider">Sistem Informasi Perpustakaan UNPAM</div>
+
+          <!-- Dukungan Autentikasi Berbasis Role (Administrator / Petugas / Mahasiswa) -->
+          <div class="role-quick-grid" role="group" aria-label="Pilih Akun Demo Berdasarkan Peran">
+            <button class="role-pill-btn active" type="button" data-demo-role="admin" data-email="admin.perpus@unpam.ac.id">
+              Administrator
+              <span>Akses Penuh</span>
+            </button>
+            <button class="role-pill-btn" type="button" data-demo-role="petugas" data-email="staf@perpus.test">
+              Petugas
+              <span>Sirkulasi &amp; Katalog</span>
+            </button>
+            <button class="role-pill-btn" type="button" data-demo-role="mahasiswa" data-email="mahasiswa@perpus.test">
+              Mahasiswa
+              <span>Katalog &amp; Riwayat</span>
+            </button>
+          </div>
+
+          <div class="login-help-row">
+            Mengalami kendala saat masuk? <button id="contactAdminBtn" class="login-text-link" type="button">Hubungi Administrator</button>
+          </div>
+          <div class="login-footer-copy">
+            <div>Aplikasi dibuat oleh <strong style="color:var(--primary);">Agus Hidayahtulloh</strong></div>
+            <div style="margin-top:3px;">&copy; 2026 Universitas Pamulang. All Rights Reserved.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION (PHP-ready partial: partials/sidebar.php)
+         =================================================================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-lockup" data-nav="dashboard">
+          <div class="brand-emblem">
+            <img src="assets/logo-unpam.png" alt="Logo Universitas Pamulang">
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">PERPUSTAKAAN UNPAM</span>
+            <span class="brand-subtitle">Library Management System</span>
+          </div>
+        </a>
+        <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" title="Ciutkan / Perluas Sidebar" aria-label="Toggle Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="mobileSidebarCloseBtn" class="mobile-sidebar-close-btn" type="button" aria-label="Tutup Menu Sidebar">
+          <span class="icon-slot" data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- MAIN MENU -->
+        <div class="nav-group">
+          <div class="nav-group-title">MAIN MENU</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <button class="nav-link active" data-nav="dashboard" type="button">
+                <span class="icon-slot" data-icon="layout-dashboard"></span>
+                <span class="nav-label">Dashboard</span>
+              </button>
+            </li>
+            <li class="nav-item has-sub">
+              <button class="nav-link" data-toggle-sub="sub-katalog" data-nav="katalog" type="button">
+                <span class="icon-slot" data-icon="book-open"></span>
+                <span class="nav-label">Katalog Buku</span>
+                <span class="icon-slot nav-chevron" data-icon="chevron-down"></span>
+              </button>
+              <ul class="nav-submenu" id="sub-katalog">
+                <li><button class="nav-sublink" data-nav="katalog" type="button">Semua Koleksi Buku</button></li>
+                <li><button class="nav-sublink" data-action="modal-add-book" type="button">+ Tambah Buku Baru</button></li>
+                <li><button class="nav-sublink" data-nav="katalog-digital" type="button">Koleksi Referensi &amp; Skripsi</button></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="anggota" type="button">
+                <span class="icon-slot" data-icon="users"></span>
+                <span class="nav-label">Data Anggota</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="petugas" type="button">
+                <span class="icon-slot" data-icon="user-check"></span>
+                <span class="nav-label">Data Petugas</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="kategori" type="button">
+                <span class="icon-slot" data-icon="tags"></span>
+                <span class="nav-label">Data Kategori Buku</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="rak" type="button">
+                <span class="icon-slot" data-icon="map-pin"></span>
+                <span class="nav-label">Data Rak dan Lokasi</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- TRANSAKSI PERPUSTAKAAN -->
+        <div class="nav-group">
+          <div class="nav-group-title">TRANSAKSI PERPUSTAKAAN</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <button class="nav-link" data-nav="peminjaman" type="button">
+                <span class="icon-slot" data-icon="book-check"></span>
+                <span class="nav-label">Peminjaman Buku</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="pengembalian" type="button">
+                <span class="icon-slot" data-icon="rotate-ccw"></span>
+                <span class="nav-label">Pengembalian Buku</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="perpanjangan" type="button">
+                <span class="icon-slot" data-icon="calendar-plus"></span>
+                <span class="nav-label">Perpanjangan Peminjaman</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="riwayat" type="button">
+                <span class="icon-slot" data-icon="history"></span>
+                <span class="nav-label">Riwayat Transaksi</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="reservasi" type="button">
+                <span class="icon-slot" data-icon="bookmark"></span>
+                <span class="nav-label">Reservasi Buku</span>
+                <span class="nav-badge" id="badgeReservasi">4</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- LIBRARY MANAGEMENT -->
+        <div class="nav-group">
+          <div class="nav-group-title">LIBRARY MANAGEMENT</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <button class="nav-link" data-nav="manajemen-koleksi" type="button">
+                <span class="icon-slot" data-icon="library"></span>
+                <span class="nav-label">Manajemen Koleksi Buku</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="penerbit-penulis" type="button">
+                <span class="icon-slot" data-icon="feather"></span>
+                <span class="nav-label">Penerbit dan Penulis</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="stok-inventaris" type="button">
+                <span class="icon-slot" data-icon="boxes"></span>
+                <span class="nav-label">Stok dan Inventaris</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="denda" type="button">
+                <span class="icon-slot" data-icon="banknote"></span>
+                <span class="nav-label">Denda Keterlambatan</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="pengadaan" type="button">
+                <span class="icon-slot" data-icon="package-plus"></span>
+                <span class="nav-label">Pengadaan Buku</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- REPORTS & SETTINGS -->
+        <div class="nav-group">
+          <div class="nav-group-title">REPORTS &amp; SETTINGS</div>
+          <ul class="nav-list">
+            <li class="nav-item has-sub">
+              <button class="nav-link" data-toggle-sub="sub-laporan" data-nav="laporan-peminjaman" type="button">
+                <span class="icon-slot" data-icon="bar-chart-3"></span>
+                <span class="nav-label">Laporan Perpustakaan</span>
+                <span class="icon-slot nav-chevron" data-icon="chevron-down"></span>
+              </button>
+              <ul class="nav-submenu" id="sub-laporan">
+                <li><button class="nav-sublink" data-nav="laporan-peminjaman" type="button">Laporan Peminjaman</button></li>
+                <li><button class="nav-sublink" data-nav="laporan-pengembalian" type="button">Laporan Pengembalian</button></li>
+                <li><button class="nav-sublink" data-nav="laporan-koleksi" type="button">Laporan Koleksi Buku</button></li>
+                <li><button class="nav-sublink" data-nav="laporan-anggota" type="button">Laporan Anggota</button></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="pengguna" type="button">
+                <span class="icon-slot" data-icon="shield-check"></span>
+                <span class="nav-label">Manajemen Pengguna</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-nav="pengaturan" type="button">
+                <span class="icon-slot" data-icon="settings"></span>
+                <span class="nav-label">Pengaturan Sistem</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Sidebar Admin Profile & Logout -->
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div class="avatar-circle">
+            HW
+            <span class="online-dot" title="Online"></span>
+          </div>
+          <div class="sidebar-profile-info">
+            <div class="sidebar-profile-name">Hendra Wijaya</div>
+            <div class="sidebar-profile-role">Administrator · Kampus Viktor</div>
+          </div>
+        </div>
+        <button id="sidebarLogoutBtn" class="sidebar-logout-btn" type="button">
+          <span class="icon-slot" data-icon="log-out"></span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         MAIN WORKSPACE (Topbar + Page Content)
+         =================================================================== -->
+    <div class="main-wrapper">
+      <!-- TOP NAVIGATION BAR (PHP-ready partial: partials/topbar.php) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Buka Menu">
+            <span class="icon-slot" data-icon="menu"></span>
+          </button>
+          <div class="breadcrumb-wrap">
+            <nav class="breadcrumb" id="breadcrumbNav" aria-label="Breadcrumb">
+              <span>Perpustakaan UNPAM</span>
+              <span>/</span>
+              <span>Main Menu</span>
+              <span>/</span>
+              <strong>Dashboard</strong>
+            </nav>
+            <h2 class="topbar-page-title" id="topbarTitle">Dashboard Overview</h2>
+          </div>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div id="topbarSearchBox" class="topbar-search">
+          <div class="topbar-search-input-wrap">
+            <span class="icon-slot" data-icon="search"></span>
+            <input id="globalSearchInput" type="search" placeholder="Cari judul buku, NIM, ISBN, atau ID transaksi..." autocomplete="off">
+            <span class="kbd-shortcut">Ctrl+K</span>
+          </div>
+          <div id="globalSearchResults" class="search-results-dropdown" role="listbox" aria-label="Hasil pencarian cepat"></div>
+        </div>
+
+        <!-- Topbar Right Actions -->
+        <div class="topbar-actions">
+          <span id="roleIndicatorPill" class="role-mode-pill role-admin">Mode: Administrator</span>
+
+          <button id="mobileSearchBtn" class="icon-btn mobile-search-btn" type="button" aria-label="Cari Buku atau Data" aria-expanded="false">
+            <span class="icon-slot" data-icon="search"></span>
+          </button>
+
+          <button id="refreshSkeletonBtn" class="icon-btn" type="button" data-tooltip="Segarkan Data" aria-label="Segarkan Data">
+            <span class="icon-slot" data-icon="refresh-cw"></span>
+          </button>
+
+          <!-- Notifications -->
+          <div class="dropdown-wrap">
+            <button id="notifToggleBtn" class="icon-btn" type="button" data-tooltip="Notifikasi" aria-label="Notifikasi" aria-expanded="false">
+              <span class="icon-slot" data-icon="bell"></span>
+              <span class="notif-badge" id="notifCountBadge">4</span>
+            </button>
+            <div id="notifDropdown" class="dropdown-menu notif-menu" role="menu">
+              <div class="dropdown-header">
+                <strong>Notifikasi Sistem</strong>
+                <button id="markAllReadBtn" class="btn btn-ghost btn-sm" type="button">Tandai dibaca</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <!-- Help -->
+          <button id="helpBtn" class="icon-btn" type="button" data-tooltip="Pusat Bantuan" aria-label="Pusat Bantuan">
+            <span class="icon-slot" data-icon="help-circle"></span>
+          </button>
+
+          <div class="topbar-divider"></div>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown-wrap">
+            <button id="profileToggleBtn" class="profile-trigger" type="button" aria-expanded="false">
+              <div class="avatar-circle" style="width:34px;height:34px;font-size:0.78rem;">HW</div>
+              <div class="profile-trigger-meta">
+                <span class="profile-trigger-name">Hendra Wijaya, M.Kom.</span>
+                <span class="profile-trigger-role">Super Administrator</span>
+              </div>
+              <span class="icon-slot" data-icon="chevron-down" style="color:var(--text-secondary);"></span>
+            </button>
+            <div id="profileDropdown" class="dropdown-menu" role="menu">
+              <div style="padding:8px 12px 10px;">
+                <div id="dropdownUserName" style="font-size:0.84rem;font-weight:700;color:var(--text-primary);">Hendra Wijaya, M.Kom.</div>
+                <div id="dropdownUserEmail" style="font-size:0.73rem;color:var(--text-secondary);">admin.perpus@unpam.ac.id</div>
+              </div>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item" data-action="open-profile-modal" type="button">
+                <span class="icon-slot" data-icon="user"></span> Profil Akun
+              </button>
+              <button id="dropdownSettingsBtn" class="dropdown-item" data-nav="pengaturan" type="button">
+                <span class="icon-slot" data-icon="settings"></span> Pengaturan Sistem
+              </button>
+              <button id="dropdownHistoryBtn" class="dropdown-item" data-nav="riwayat" type="button">
+                <span class="icon-slot" data-icon="history"></span> Log Aktivitas
+              </button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item danger" id="topbarLogoutBtn" type="button">
+                <span class="icon-slot" data-icon="log-out"></span> Keluar dari Sistem
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN PAGE CONTENT -->
+      <main id="pageContent" class="page-content" aria-live="polite">
+        <!-- Rendered dynamically by assets/dashboard.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       REUSABLE MODAL DIALOG & CONFIRMATION DIALOG
+       =================================================================== -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalDialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Judul Modal</h3>
+        <button id="modalCloseBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Tutup Modal">
+          <span class="icon-slot" data-icon="x"></span>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="assertive"></div>
+
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>
