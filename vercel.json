@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
-      "destination": "/login.html"
+      "destination": "/login.html",
+      "permanent": false
     }
   ]
 }
